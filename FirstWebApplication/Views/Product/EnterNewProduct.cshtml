@@ -1,0 +1,74 @@
+﻿@using FirstWebApplication.Models
+@model Product
+@{
+    ViewBag.Title = "EnterNewProduct";
+}
+
+<h2>EnterNewProduct</h2>
+@using (Html.BeginForm("SaveProduct", "Product", FormMethod.Post))
+{
+<table>
+    <tr>
+        <th>
+            <label>ProductId</label>
+        </th>
+        <td>
+            @Html.TextBoxFor(m => m.ProductId)
+        </td>
+        <td>
+            @Html.ValidationMessageFor(m => m.ProductId)
+        </td>
+    </tr>
+    <tr>
+        <th>
+            <label>ProductName</label>
+        </th>
+        <td>
+            @Html.TextBoxFor(m => m.ProductName)
+        <td>
+            @Html.ValidationMessageFor(m => m.ProductName)
+        </td>
+
+    </tr>
+    <tr>
+        <th>
+            <label>Quantity</label>
+        </th>
+        <td>
+            @Html.TextBoxFor(m => m.Quantity)
+        <td>
+            @Html.ValidationMessageFor(m => m.Quantity)
+        </td>
+
+    </tr>
+    <tr>
+        <th>
+            <label>Price</label>
+        </th>
+        <td>
+            @Html.TextBoxFor(m => m.Price)
+        <td>
+            @Html.ValidationMessageFor(m => m.Price)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <input type="reset"
+                   value="clear" />
+        </td>
+        <td>
+            <input type="submit"
+                   value="Add Product" />
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            @Html.ValidationSummary()
+        </td>
+    </tr>
+</table>
+}
+
+
+    
+
